@@ -126,6 +126,12 @@ RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\\.raizon-okinawa\\.com$ [NC]
 RewriteRule ^(.*)$ ${SITE}/$1 [R=301,L]
 
+# http → https (httpでも開けてしまい、同じ内容が2つのURLで見えていたため。本番ドメインだけ)
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+RewriteCond %{HTTP_HOST} ^raizon-okinawa\\.com$ [NC]
+RewriteRule ^(.*)$ ${SITE}/$1 [R=301,L]
+
 # /index.html → /
 RewriteCond %{THE_REQUEST} \\s/index\\.html[\\s?]
 RewriteRule ^index\\.html$ / [R=301,L]
