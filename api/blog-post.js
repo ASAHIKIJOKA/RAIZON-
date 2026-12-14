@@ -255,6 +255,29 @@ function renderHtml({ post, postUrl, desc, img, datePub, dateMod, fmtDate, id, r
     @media(max-width:600px){.post-body-wrap{padding:28px 20px;}.post-body-wrap .rz-steps>li{padding:12px 12px 12px 56px;}.post-title{font-size:1.3rem;}.post-back{flex-direction:column;gap:10px;}.post-breadcrumb .bc-title{display:none;}.related-posts-grid{grid-template-columns:1fr;}}
     .rz3-blog-cat{display:inline-block;background:#26292D;color:#fff;font-size:11.5px;font-weight:800;padding:1px 10px;border-radius:4px}
     .rz3-blog-card{display:block;background:#fff;border-radius:16px;overflow:hidden}
+    /* 図解記事（リッチメニューの作り方） */
+    .post-body-wrap .rm-fig{margin:24px 0 32px}
+    .post-body-wrap .rm-fig img,.post-body-wrap .rm-banner img{display:block;width:100%;height:auto;margin:0;border-radius:16px}
+    .rm-fig img{border:1px solid #E6EAE8}
+    .rm-fig figcaption{font-size:13px;color:#6B7280;text-align:center;margin-top:8px}
+    .rm-box{background:#E7F8EF;border-radius:16px;padding:18px 22px;margin:24px 0}
+    .rm-box>b{display:block;color:#0A7A27;font-weight:800;margin-bottom:4px}
+    .rm-box p,.rm-box ul{margin:0}
+    .rm-point{background:#FFF8D9}
+    .rm-warn{background:#FFF1EF}.rm-warn>b{color:#C0392B}
+    .rm-table{overflow-x:auto;margin:20px 0 28px}
+    .rm-table table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+    .rm-table th,.rm-table td{border:1px solid #E6EAE8;padding:10px 12px;text-align:left;vertical-align:top}
+    .rm-table th,.rm-table td{overflow-wrap:anywhere}
+    .rm-table th{background:#0A7A27;color:#fff;font-weight:800}
+    .post-body-wrap ul.rm-check{list-style:none;padding-left:0}
+    .rm-check li{position:relative;padding-left:32px}
+    .rm-check li::before{content:"";position:absolute;left:2px;top:.45em;width:18px;height:18px;border:2px solid #00C25A;border-radius:4px}
+    .post-body-wrap .rm-banner{display:block;margin:28px 0 16px;border-radius:16px;box-shadow:0 14px 34px rgba(10,122,39,.28);transition:transform .2s,box-shadow .2s}
+    .rm-banner picture{display:block}
+    .rm-banner:hover{transform:translateY(-3px);box-shadow:0 20px 40px rgba(10,122,39,.36)}
+    @media(max-width:600px){.post-body-wrap .rm-banner{max-width:420px;margin-left:auto;margin-right:auto}}
+    @media(prefers-reduced-motion:reduce){.rm-banner{transition:none}}
   </style>
 <script>try{if(!localStorage.getItem('raizon_src')){var p=new URLSearchParams(location.search),r='';try{r=document.referrer?new URL(document.referrer).hostname:''}catch(e){}localStorage.setItem('raizon_src',[p.get('utm_source')||r||'direct',p.get('utm_medium')||'',p.get('utm_campaign')||'',location.pathname].join('|'))}}catch(e){}</script>
 </head>
