@@ -79,7 +79,7 @@ def layout(path, title, desc, body, active='', ld=None):
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{INTER}" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="{INTER}"></noscript>
-<link rel="stylesheet" href="/assets-v5/v5.css?v=77">
+<link rel="stylesheet" href="/assets-v5/v5.css?v=80">
 {lds}
 {PRELOAD if path == '/' else ''}
 {TRACK}
@@ -598,6 +598,18 @@ def contact_form(small=False):
 <button class="btn btn-g" type="submit">送信する →</button><p id="fmsg" role="status"></p></form>'''
 
 
+def price_top_html():
+    items = ['LINE公式アカウントの構築', 'リッチメニュー・基本的な配信', '運用相談・改善相談']
+    return (sh('PRICE', '料金は、<br>月々5,000円からです。', '初期費用0円・最低契約期間なし。まずは小さく始められます。')
+            + '<div class="plans one"><div class="plan rec"><div class="nm">LINE公式アカウント構築・運用</div><div class="ty">LINE BASIC</div>'
+            + '<div class="pr"><small>月額</small><b>5,000</b><small>円（税別）</small></div><div class="tax">税込 5,500円</div>'
+            + '<div class="pills pz"><span>初期費用0円</span><span>最低契約期間なし</span><span>相談無料</span></div>'
+            + f'<ul>{"".join(f"<li>{i}</li>" for i in items)}</ul>'
+            + '<a href="/consult" class="btn btn-g">無料WEB相談をする →</a></div></div>'
+            + '<p class="note pznote">LINE公式アカウントの利用料（LINEヤフー株式会社）は別途かかります。ホームページ・業務システム・AI活用は、内容に合わせてご案内します。</p>'
+            + '<div class="lk" style="justify-content:center"><a href="/service#price">料金の詳しい内容を見る ›</a></div>')
+
+
 def worry_html():
     cards = [('w-hp', 'ホームページ', 'ホームページがない。<br>あっても、古いまま。', '作りたいけれど、最初にまとまったお金は出しにくい。作ったあと、誰に聞けばいいかわからない。', '/service', 'ホームページの悩みを持つ店主のイラスト'),
              ('w-line', '公式LINE', 'LINEを作ったのに、<br>使いこなせない。', '予約や問い合わせの連絡が、あちこちに届く。友だちが増えても、来店につながらない。', '/line', '公式LINEの連絡が散らばって困る店主のイラスト'),
@@ -625,6 +637,7 @@ top = f'''<section class="hero"><div class="hero-in">
                ('/demo/shift/', 'シフト管理のデモを触ってみる', 'btn'), ['ブラウザで動く', '登録不要', 'データは端末内のみ'])
            + '<p class="caption">デモはサンプルデータです。入力した内容は、お使いのブラウザの中だけに保存され、他の人には見えません。名前はすべて架空です。</p>', 'shiftdemo') \
     + secw(sh('SERVICE', 'サービス', 'LINEを入口に、業務システム・AI活用まで。ひとつの窓口で、単体のご依頼も可能です。') + svc_cards() + '<div class="lk"><a href="/service">サービスの詳細を見る ›</a><a href="/cases">業種別の使い方を見る ›</a></div>', 'service') \
+    + secw(price_top_html(), 'price') \
     + secw(sh('WHAT WE DO', 'RAIZONができること', '設計・構築から、日々の改善まで。お店の「面倒」を、仕組みにします。')
            + '<div class="scw"><div class="scn"><button type="button" aria-label="前へ" data-d="-1">‹</button><button type="button" aria-label="次へ" data-d="1">›</button></div><div class="sc">'
            + ''.join(f'<a class="it" href="{DOES_LINK[i - 1]}">{ph(f"D-{i:02d}", t, d + " 画面のスクリーンショット風の絵。", "sm")}<b>{t}</b><div class="mr">詳しく見る</div></a>' for i, (t, d) in enumerate(DOES, 1))

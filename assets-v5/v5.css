@@ -1006,3 +1006,10 @@ img{height:auto}
 .wre p b{font-weight:900;color:var(--gd)}
 .wre .bs{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:22px}
 @media (max-width:900px){.wr3{grid-template-columns:1fr}.wre p{font-size:17px}.wrv img{max-width:420px;margin:0 auto}}
+
+/* トップの料金(月5,000円だけ) */
+.plans.one{grid-template-columns:minmax(0,520px);justify-content:center}
+.plans.one .plan{padding:38px 34px}
+.pills.pz{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.plan .pills.pz>span{background:var(--gt);color:var(--gd);font-size:12.5px;font-weight:800;padding:5px 14px;border-radius:999px}
+.pznote{text-align:center;margin-top:18px}
