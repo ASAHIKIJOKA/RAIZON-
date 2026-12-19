@@ -990,3 +990,19 @@ img{height:auto}
 .indg figcaption{margin-top:0;padding:0 8px 12px}.indg figcaption>b{display:block;font-size:16px;font-weight:800;letter-spacing:.04em;color:var(--dg,#1f6b43)}.indg figcaption>span{display:block;margin-top:4px;font-size:12px;line-height:1.7;font-weight:500;color:#5b6b63}
 @media(max-width:900px){.indg{grid-template-columns:repeat(2,1fr);gap:4px;padding:12px 8px 4px}.indg figcaption>b{font-size:14px}.indg figcaption>span{font-size:11px}}
 @media(max-width:900px){.indw::after{display:none}}
+
+/* 悩みへの共感(トップ) */
+.wr3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.wrc{display:flex;flex-direction:column;background:#fff;border-radius:22px;box-shadow:0 8px 30px rgba(20,60,40,.06);padding:18px 24px 26px;color:inherit;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.wrc:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(20,60,40,.1)}
+.wrv img{display:block;width:100%;height:auto}
+.wrt{align-self:flex-start;background:var(--gt);color:var(--gd);font-size:12.5px;font-weight:800;letter-spacing:.06em;padding:5px 14px;border-radius:999px;margin:6px 0 12px}
+.wrc h3{font-size:19px;font-weight:900;line-height:1.6;margin:0 0 10px;color:var(--ink)}
+.wrc p{font-size:13.5px;line-height:2;color:var(--body);flex:1}
+.wrc .mr{margin-top:14px;font-size:13px;font-weight:800;color:var(--gd)}
+.wrc .mr::after{content:" ›"}
+.wre{text-align:center;margin-top:44px}
+.wre p{font-size:20px;font-weight:700;line-height:1.9;color:var(--ink)}
+.wre p b{font-weight:900;color:var(--gd)}
+.wre .bs{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:22px}
+@media (max-width:900px){.wr3{grid-template-columns:1fr}.wre p{font-size:17px}.wrv img{max-width:420px;margin:0 auto}}

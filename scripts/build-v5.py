@@ -79,7 +79,7 @@ def layout(path, title, desc, body, active='', ld=None):
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{INTER}" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="{INTER}"></noscript>
-<link rel="stylesheet" href="/assets-v5/v5.css?v=76">
+<link rel="stylesheet" href="/assets-v5/v5.css?v=77">
 {lds}
 {PRELOAD if path == '/' else ''}
 {TRACK}
@@ -598,6 +598,19 @@ def contact_form(small=False):
 <button class="btn btn-g" type="submit">送信する →</button><p id="fmsg" role="status"></p></form>'''
 
 
+def worry_html():
+    cards = [('w-hp', 'ホームページ', 'ホームページがない。<br>あっても、古いまま。', '作りたいけれど、最初にまとまったお金は出しにくい。作ったあと、誰に聞けばいいかわからない。', '/service', 'ホームページの悩みを持つ店主のイラスト'),
+             ('w-line', '公式LINE', 'LINEを作ったのに、<br>使いこなせない。', '予約や問い合わせの連絡が、あちこちに届く。友だちが増えても、来店につながらない。', '/line', '公式LINEの連絡が散らばって困る店主のイラスト'),
+             ('w-ai', 'AI', 'AIを使いたいけれど、<br>何から始める？', '文章づくりや問い合わせの整理に使えると聞くけれど、自分の仕事でどう使えばいいかわからない。', '/ai', 'AIの使い方に迷う店主のイラスト')]
+    c = ''.join(f'<a class="wrc" href="{h}"><div class="wrv"><img src="/assets-v5/illust/{i}.webp" width="1000" height="750" alt="{a}" loading="lazy" decoding="async"></div>'
+                f'<span class="wrt">{t}</span><h3>{h3}</h3><p>{d}</p><span class="mr">くわしく見る</span></a>' for i, t, h3, d, h, a in
+                [(x[0], x[1], x[2], x[3], x[4], x[5]) for x in cards])
+    return (sh('WORRY', 'こんなお悩み、<br>ありませんか？', 'ホームページ・公式LINE・AI。小さなお店ほど、手が回らないことばかりです。')
+            + f'<div class="wr3">{c}</div>'
+            + '<div class="wre"><p>小さなお店ほど、デジタルの担当がいません。<br><b>RAIZONが、その担当になります。</b></p>'
+            + f'<div class="bs"><a href="/consult" class="btn btn-lg btn-dg">無料WEB相談をする →</a><a href="{LINE}" target="_blank" rel="noopener" class="btn btn-lg btn-w">LINEで相談する →</a></div></div>')
+
+
 top = f'''<section class="hero"><div class="hero-in">
 <div class="hero-t"><div class="eyb">LINE × HOMEPAGE × DX / RAIZON</div>
 <h1><span class="gr">集客も、予約も、</span><br>面倒な業務も。<br><span class="mk">まずはLINEから。</span></h1>
@@ -606,7 +619,7 @@ top = f'''<section class="hero"><div class="hero-in">
 <div class="hero-b"><div class="bs"><a href="/consult" class="btn btn-lg btn-dg">無料WEB相談をする →</a><a href="{LINE}" target="_blank" rel="noopener" class="btn btn-lg btn-w">LINEで相談する →</a></div></div>
 </div></section>
 <div class="pg">
-''' + secw(fc('DEMO', 'シフト管理アプリを、<br>実際に触ってみる。',
+''' + secw(worry_html(), 'worry') + secw(fc('DEMO', 'シフト管理アプリを、<br>実際に触ってみる。',
                'スタッフはスマホでシフトを提出し、管理者はパソコンで一覧・申請を確認。お店のシフト作成の手間を減らす、業務システムのデモです。登録は不要で、その場で試せます。',
                '<div class="art"><img src="/assets-v5/illust/shift-demo.webp" width="1500" height="875" alt="シフト管理アプリのデモ画面（パソコンの管理画面とスマホの提出画面）" loading="lazy" decoding="async"></div>',
                ('/demo/shift/', 'シフト管理のデモを触ってみる', 'btn'), ['ブラウザで動く', '登録不要', 'データは端末内のみ'])
