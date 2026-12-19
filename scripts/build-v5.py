@@ -79,7 +79,7 @@ def layout(path, title, desc, body, active='', ld=None):
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{INTER}" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="{INTER}"></noscript>
-<link rel="stylesheet" href="/assets-v5/v5.css?v=71">
+<link rel="stylesheet" href="/assets-v5/v5.css?v=72">
 {lds}
 {PRELOAD if path == '/' else ''}
 {TRACK}
@@ -580,9 +580,9 @@ def column3():
         m = re.search(r'<p[^>]*>([\s\S]*?)</p>', b or '')
         t = re.sub(r'<[^>]+>', '', m.group(1) if m else (b or '')).strip()
         return re.sub(r'\s+', ' ', t)[:110]
-    return '<div class="col3">' + ''.join(
-        f'<a class="cl" href="/blog/{p["id"]}"><div class="mt"><time>{p.get("createdAt", "")[:10].replace("-", ".")}</time><span class="gt">{p.get("category", "")}</span></div><h3>{p["title"]}</h3><p>{ex(p.get("body"))}</p><span class="rm">READ MORE ›</span></a>'
-        for p in posts) + '</div>'
+    return '<!--HOME_COLUMN_START--><div class="col3">' + ''.join(
+        f'<a class="cl" href="/blog/{p["id"]}"><div class="th"><img src="{p.get("thumbnail") or "/assets-v3/blog/cat-news.svg"}" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div class="mt"><time>{p.get("createdAt", "")[:10].replace("-", ".")}</time><span class="gt">{p.get("category", "")}</span></div><h3>{p["title"]}</h3><p>{ex(p.get("body"))}</p><span class="rm">READ MORE ›</span></a>'
+        for p in posts) + '</div><!--HOME_COLUMN_END-->'
 
 
 def contact_form(small=False):
@@ -617,7 +617,7 @@ top = f'''<section class="hero"><div class="hero-in">
            + ''.join(f'<a class="it" href="{DOES_LINK[i - 1]}">{ph(f"D-{i:02d}", t, d + " 画面のスクリーンショット風の絵。", "sm")}<b>{t}</b><div class="mr">詳しく見る</div></a>' for i, (t, d) in enumerate(DOES, 1))
            + '</div></div><p class="caption">画像は制作例・デモ画面のイメージです。対応範囲は、ご契約のプランにより異なります。</p>') \
     + secw('<div class="card2 ft2c"><div>' + ph('T-10', 'スマホを持つ店主（LINE画面つき）', 'スマホ2台が重なり、画面にお店のLINEのトークとメニュー。やわらかい影。') + '</div><div><div class="eyb">FEATURE</div><h3>RAIZONに任せると、<br>何が変わるか。</h3><p class="ds2">LINE・システム・AIを、ひとつの窓口で。作った人がそのまま毎月回すから、設計の意図が薄まらないまま改善が積み上がります。</p><ul class="ck"><li><b>ひとつの窓口で一括</b><br>LINE・システム・AIまで、引き継ぎロスがありません</li><li><b>初期費用0円・最低契約期間なし</b><br>必要なところから、一段ずつ</li><li><b>作って終わりにしない</b><br>使い始めてからも、毎月の改善まで一緒に</li></ul></div></div>') \
-    + secw('<div class="indw"><div class="indhint" aria-hidden="true"><span>横にスクロールできます</span><i></i></div><div class="indimg" data-ind><img src="/assets-v5/illust/ind.webp" alt="業種ごとのLINE公式アカウント画面（オンラインスクール・美容サロン・住宅不動産・採用）" loading="lazy"></div><div class="indb"><div><h3>あなたの業種では、<em>どう使える</em>のか。</h3><p>業種ごとに、おすすめの使い方と実際のLINE画面をご覧いただけます。</p></div><a class="btn btn-or" href="/cases">業種別の使い方を見る →</a></div></div>') \
+    + secw('<div class="indw"><div class="indhint" aria-hidden="true"><span>横にスクロールできます</span><i></i></div><div class="indimg" data-ind><img src="/assets-v5/illust/ind-hq.webp" width="2400" height="860" alt="業種ごとのLINE公式アカウント画面（オンラインスクール・美容サロン・住宅不動産・採用）" loading="lazy"></div><div class="indb"><div><h3>あなたの業種では、<em>どう使える</em>のか。</h3><p>業種ごとに、おすすめの使い方と実際のLINE画面をご覧いただけます。</p></div><a class="btn btn-or" href="/cases">業種別の使い方を見る →</a></div></div>') \
     + secw(sh('FLOW', '相談から、<br>運用開始まで。', '初回相談はオンラインで。') + '<div class="fl4">' + ''.join(f'<div><div class="st">STEP {i:02d}</div><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(FLOW4, 1)) + f'</div><div class="cc"><a class="btn btn-dg btn-lg" href="/consult">無料相談する（オンライン） →</a></div>', 'flow') \
     + secw(sh('COLUMN', 'コラム記事', 'LINE・業務のデジタル化について、実務ベースで発信しています。') + column3() + '<a class="btn btn-ol" href="/blog-list">コラム一覧を見る →</a>') \
     + secw(f'<div class="fq-t">ご質問・ご相談、<br>いつでも。</div><p class="ld" style="font-size:14px;color:var(--body);margin-top:10px">料金・契約・サービスについて、よくいただくご質問をまとめました。</p>' + faq_tabs(), 'faq') \

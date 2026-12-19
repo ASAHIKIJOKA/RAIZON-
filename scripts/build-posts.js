@@ -109,5 +109,24 @@ for (const [file, count, withHeading, cards] of [['index.html', 12, true, true],
     console.log(`警告: ${file} に LATEST_POSTS のマーカーがありません`);
   }
 }
+// トップページ「コラム記事」の3枚(サムネイル付き)を、公開済みの新しい記事に差し替える(HOME_COLUMN マーカーの間)
+{
+  const idx = path.join(__dirname, '..', 'index.html');
+  if (fs.existsSync(idx)) {
+    let html = fs.readFileSync(idx, 'utf8');
+    const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const top3 = posts.filter(p => new Date(p.createdAt) <= now && p.category !== '制作実績').sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 3);
+    const card = p => {
+      const thumb = (p.thumbnail && /^https?:\/\//.test(p.thumbnail)) ? p.thumbnail : `/assets-v3/blog/${THUMB_BY_CAT[p.category] || 'cat-news'}.svg`;
+      const ex = excerptOf(p.body).replace(/…$/, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+      return `<a class="cl" href="/blog/${p.id}"><div class="th"><img src="${esc(thumb)}" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><div class="mt"><time>${p.createdAt.slice(0, 10).replace(/-/g, '.')}</time><span class="gt">${esc(p.category)}</span></div><h3>${esc(p.title)}</h3><p>${esc(ex)}</p><span class="rm">READ MORE ›</span></a>`;
+    };
+    const re = /<!--HOME_COLUMN_START-->[\s\S]*?<!--HOME_COLUMN_END-->/;
+    if (re.test(html) && top3.length) {
+      const updated = html.replace(re, `<!--HOME_COLUMN_START--><div class="col3">${top3.map(card).join('')}</div><!--HOME_COLUMN_END-->`);
+      if (updated !== html) fs.writeFileSync(idx, updated, 'utf8');
+    }
+  }
+}
 console.log(`OK: ${posts.length}件 → api/_posts-static.json (公開中 ${posts.filter(p => new Date(p.createdAt) <= now).length} / 予約 ${posts.filter(p => new Date(p.createdAt) > now).length})`);
 posts.forEach(p => console.log(` - ${p.createdAt.slice(0, 10)} [${p.category}] ${p.title}`));
