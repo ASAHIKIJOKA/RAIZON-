@@ -982,3 +982,11 @@ img{height:auto}
 
 .fc .fc-btn{margin-top:26px;font-size:16px;box-shadow:0 8px 22px rgba(6,120,50,.28)}
 @media(max-width:900px){.fc>*{min-width:0}.fc .fc-btn{width:100%;box-sizing:border-box;justify-content:center;white-space:normal;text-align:center;height:auto;min-height:58px;padding:12px 20px;line-height:1.5;font-size:15px}}
+
+/* 業種別のLINE画面(1業種1枚) */
+.indg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:18px 18px 4px}
+.indg figure{margin:0;text-align:center}
+.indg img{display:block;width:100%;height:auto}
+.indg figcaption{margin-top:0;padding:0 8px 12px}.indg figcaption>b{display:block;font-size:16px;font-weight:800;letter-spacing:.04em;color:var(--dg,#1f6b43)}.indg figcaption>span{display:block;margin-top:4px;font-size:12px;line-height:1.7;font-weight:500;color:#5b6b63}
+@media(max-width:900px){.indg{grid-template-columns:repeat(2,1fr);gap:4px;padding:12px 8px 4px}.indg figcaption>b{font-size:14px}.indg figcaption>span{font-size:11px}}
+@media(max-width:900px){.indw::after{display:none}}
