@@ -30,8 +30,40 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-44W88GPXV5");</script>
 <script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","z1oezpeik6");</script>
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1649778543849143');fbq('track','PageView');</script>
+<!-- rz-intro:head -->
+<style>
+#rz-intro{display:none;position:fixed;inset:0;z-index:2147483000;background:#fff;opacity:1;transition:opacity .5s ease}
+html.rz-intro-on #rz-intro{display:block}
+html.rz-intro-on body{overflow:hidden}
+#rz-intro.rz-out{opacity:0;pointer-events:none}
+#rz-intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
+@media (max-aspect-ratio:1/1){#rz-intro video{inset:auto;left:-23vw;top:50%;width:146vw;height:auto;transform:translateY(-50%);object-fit:contain}}
+</style>
+<script>
+(function(){try{
+var d=document.documentElement,k='rzIntroSeen',today=new Date().toDateString();
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var q=location.search.indexOf('nointro')>-1;
+if(reduce||q||localStorage.getItem(k)===today)return;
+d.classList.add('rz-intro-on');
+}catch(e){}})();
+</script>
 </head>
 <body id="top" class="has-ask">
+<!-- rz-intro:body -->
+<div id="rz-intro" aria-hidden="true"><video id="rz-intro-v" muted playsinline preload="auto" src="/assets/logo-intro.mp4"></video></div>
+<script>
+(function(){
+var d=document.documentElement;if(!d.classList.contains('rz-intro-on'))return;
+var box=document.getElementById('rz-intro'),v=document.getElementById('rz-intro-v'),done=false;
+function end(){if(done)return;done=true;try{localStorage.setItem('rzIntroSeen',new Date().toDateString())}catch(e){}
+box.classList.add('rz-out');d.classList.remove('rz-intro-on');setTimeout(function(){box.style.display='none'},600)}
+v.addEventListener('ended',end);v.addEventListener('error',end);box.addEventListener('click',end);
+setTimeout(end,5000);
+var p=v.play();if(p&&p.catch)p.catch(end);
+})();
+</script>
+
 <header class="hd" id="hd">
   <div class="hd__in">
     <a class="hd__logo" href="#top" aria-label="RAIZON トップへ"><img src="assets/raizon-logo.webp" alt="RAIZON" width="69" height="48"></a>
