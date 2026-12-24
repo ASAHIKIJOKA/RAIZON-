@@ -37,7 +37,8 @@ html.rz-intro-on body{overflow:hidden}
 var d=document.documentElement,k='rzIntroSeen',today=new Date().toDateString();
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var q=location.search.indexOf('nointro')>-1;
-if(reduce||q||localStorage.getItem(k)===today)return;
+var f=location.search.indexOf('intro')>-1&&!q;
+if(!f&&(reduce||q||localStorage.getItem(k)===today))return;
 d.classList.add('rz-intro-on');
 }catch(e){}})();
 </script>
